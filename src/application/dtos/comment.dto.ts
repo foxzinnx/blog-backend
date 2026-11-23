@@ -1,4 +1,4 @@
-import type { AuthorData } from "@/types/author.type.js";
+import type { AuthorData } from "@/domain/types/author.type.js";
 
 export interface CreateCommentInputDTO {
     authorId: string;
