@@ -1,7 +1,6 @@
 import { Entity } from "../base/base.entity.js";
+import type { UserRole } from "../types/user-role.js";
 import type { UniqueEntityId } from "../value-objects/unique-entity-id.vo.js";
-
-export type UserRole = 'USER';
 
 export interface RefreshTokenProps {
     userId: UniqueEntityId;
