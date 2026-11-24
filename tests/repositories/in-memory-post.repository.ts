@@ -1,7 +1,7 @@
 import type { Post } from "@/domain/entities/post.entity.js";
 import type { PostRepository } from "@/domain/repositories/post.repository.js";
 import type { UniqueEntityId } from "@/domain/value-objects/unique-entity-id.vo.js";
-import type { AuthorData } from "@/types/author.type.js";
+import type { AuthorData } from "@/domain/types/author.type.js";
 
 export class InMemoryPostRepository implements PostRepository {
     public posts: Post[] = [];
