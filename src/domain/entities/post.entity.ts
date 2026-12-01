@@ -1,6 +1,6 @@
 import type { PostOutputDTO } from "@//application/dtos/post.dto.js";
 import { Entity } from "../base/base.entity.js";
-import type { PostStatus } from "../enums/post-status.enum.js";
+import { PostStatus } from "../enums/post-status.enum.js";
 import { CannotPublishArchivedPostError } from "../errors/cannot-publish-archived-post.error.js";
 import { CannotUpdateArchivedPostError } from "../errors/cannot-update-archived-post.error.js";
 import type { Content } from "../value-objects/content.vo.js";
@@ -79,7 +79,7 @@ export class Post extends Entity<PostProps> {
     }
 
     draft(): void {
-        this._props.status = 'DRAFT';
+        this._props.status = PostStatus.DRAFT;
         this.touch();
     }
 
@@ -92,7 +92,7 @@ export class Post extends Entity<PostProps> {
             return;
         }
 
-        this._props.status = 'PUBLISHED';
+        this._props.status = PostStatus.PUBLISHED;
         this._props.publishedAt = new Date();
         this.touch();
     }
@@ -101,7 +101,7 @@ export class Post extends Entity<PostProps> {
         if(this.status === 'DRAFT'){
             throw new CannotArchiveDraftPostError();
         }
-        this._props.status = 'ARCHIVED';
+        this._props.status = PostStatus.ARCHIVED;
         this.touch();
     }
 
