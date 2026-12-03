@@ -114,20 +114,20 @@ export class Post extends Entity<PostProps> {
         this.touch();
     }
 
-    applyStatusChange(post: Post, newStatus: PostStatus): void {
-        if(newStatus === post.status){
+    applyStatusChange(newStatus: PostStatus): void {
+        if(newStatus === this.status){
             return;
         }
 
         switch(newStatus){
             case "PUBLISHED":
-                post.publish();
+                this.publish();
                 break;
             case "ARCHIVED":
-                post.archive();
+                this.archive();
                 break;
             case "DRAFT":
-                post.draft();
+                this.draft();
                 break;
             default:
                 throw new InvalidStatusError();
