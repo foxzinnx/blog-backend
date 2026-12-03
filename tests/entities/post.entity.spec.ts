@@ -1,5 +1,5 @@
 import { Post } from "@/domain/entities/post.entity.js";
-import type { PostStatus } from "@/domain/enums/post-status.enum.js";
+import { PostStatus } from "@/domain/enums/post-status.enum.js";
 import { CannotArchiveDraftPostError } from "@/domain/errors/cannot-archive-draft-post.error.js";
 import { CannotPublishArchivedPostError } from "@/domain/errors/cannot-publish-archived-post.error.js";
 import { CannotUpdateArchivedPostError } from "@/domain/errors/cannot-update-archived-post.error.js";
@@ -34,7 +34,7 @@ describe('Post Entity', () => {
         });
 
         it('should create a published post with publishedAt set', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
             expect(post.status).toBe("PUBLISHED");
             expect(post.publishedAt).toBeInstanceOf(Date);
@@ -66,7 +66,7 @@ describe('Post Entity', () => {
                 {
                     authorId,
                     content,
-                    status: "PUBLISHED",
+                    status: PostStatus.PUBLISHED,
                     publishedAt,
                     createdAt,
                     updatedAt
@@ -85,19 +85,19 @@ describe('Post Entity', () => {
 
     describe('status helpers', () => {
         it('should correctly identify draft status', () => {
-            const post = Post.create(makePostProps({ status: "DRAFT" }));
+            const post = Post.create(makePostProps({ status: PostStatus.DRAFT }));
 
             expect(post.isDraft()).toBe(true);
         });
 
         it('should correctly identify published status', () => {
-            const post = Post.create(makePostProps({ status: "PUBLISHED" }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
             expect(post.isPublished()).toBe(true);
         });
 
         it('should correctly identify archived status', () => {
-            const post = Post.create(makePostProps({ status: "PUBLISHED" }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
             post.archive();
 
@@ -117,7 +117,7 @@ describe('Post Entity', () => {
         });
 
         it('should do nothing when publishing an already published post', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
             const originalPublishedAt = post.publishedAt;
             const originalUpdatedAt = post.updatedAt;
 
@@ -129,7 +129,7 @@ describe('Post Entity', () => {
         });
 
         it('should throw CannotPublishArchivedPostError when trying to publish an archived post', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
             post.archive();
 
             expect(() => post.publish()).toThrow(CannotPublishArchivedPostError);
@@ -138,7 +138,7 @@ describe('Post Entity', () => {
     
     describe('archive', () => {
         it('should archive a published post', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
             post.archive();
 
@@ -147,7 +147,7 @@ describe('Post Entity', () => {
         });
 
         it('should throw CannotArchiveDraftPostError when trying to archive a draft post', () => {
-            const post = Post.create(makePostProps({ status: 'DRAFT' }));
+            const post = Post.create(makePostProps({ status: PostStatus.DRAFT }));
 
             expect(() => post.archive()).toThrow(CannotArchiveDraftPostError);
         });
@@ -155,7 +155,7 @@ describe('Post Entity', () => {
 
     describe('draft', () => {
         it('should change status to draft', () => {
-            const post = Post.create(makePostProps({ status: "PUBLISHED" }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
             post.draft();
 
@@ -166,7 +166,7 @@ describe('Post Entity', () => {
 
     describe('updateContent', () => {
         it('should update content of a draft post', () => {
-            const post = Post.create(makePostProps({ status: 'DRAFT' }));
+            const post = Post.create(makePostProps({ status: PostStatus.DRAFT }));
             const newContent = Content.create('Novo conteúdo de post');
 
             post.updateContent(newContent);
@@ -175,7 +175,7 @@ describe('Post Entity', () => {
         });
 
         it('should update content of a published post', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
             const newContent = Content.create('Conteúdo do post atualizado');
 
             post.updateContent(newContent);
@@ -194,7 +194,7 @@ describe('Post Entity', () => {
         });
 
         it('should throw CannotUpdateArchivedPostError when trying to update an archived post', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
             post.archive();
 
             const newContent = Content.create('Conteúdo atualizado');
@@ -205,65 +205,65 @@ describe('Post Entity', () => {
 
     describe('applyStatusChange', () => {
         it('should do nothing when new status is the same as current', () => {
-            const post = Post.create(makePostProps({ status: 'DRAFT' }));
+            const post = Post.create(makePostProps({ status: PostStatus.DRAFT }));
             const originalUpdatedAt = post.updatedAt;
 
-            post.applyStatusChange(post, 'DRAFT');
+            post.applyStatusChange(PostStatus.DRAFT);
 
             expect(post.status).toBe('DRAFT');
             expect(post.updatedAt).toBe(originalUpdatedAt);
         });
 
         it('should publish via applyStatusChange', () => {
-            const post = Post.create(makePostProps({ status: 'DRAFT' }));
+            const post = Post.create(makePostProps({ status: PostStatus.DRAFT }));
 
-            post.applyStatusChange(post, 'PUBLISHED');
+            post.applyStatusChange(PostStatus.PUBLISHED);
 
             expect(post.status).toBe('PUBLISHED');
             expect(post.isPublished()).toBe(true);
         });
 
         it('should archive via applyStatusChange',() => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
-            post.applyStatusChange(post, 'ARCHIVED');
+            post.applyStatusChange(PostStatus.ARCHIVED);
 
             expect(post.status).toBe('ARCHIVED');
             expect(post.isArchived()).toBe(true);
         });
 
         it('should set to draft via applyStatusChange', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
-            post.applyStatusChange(post, 'DRAFT');
+            post.applyStatusChange(PostStatus.DRAFT);
 
             expect(post.status).toBe('DRAFT');
             expect(post.isDraft()).toBe(true);
         });
 
         it('should throw CannotArchiveDraftPostError when applying ARCHIVED on a draft', () => {
-            const post = Post.create(makePostProps({ status: 'DRAFT'}));
+            const post = Post.create(makePostProps({ status: PostStatus.DRAFT }));
 
-            expect(() => post.applyStatusChange(post, 'ARCHIVED')).toThrow(CannotArchiveDraftPostError);
+            expect(() => post.applyStatusChange(PostStatus.ARCHIVED)).toThrow(CannotArchiveDraftPostError);
         });
 
         it('should throw CannotPublishArchivedPostError when applying PUBLISHED on an archived post', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
             post.archive();
 
-            expect(() => post.applyStatusChange(post, 'PUBLISHED')).toThrow(CannotPublishArchivedPostError);
+            expect(() => post.applyStatusChange(PostStatus.PUBLISHED)).toThrow(CannotPublishArchivedPostError);
         });
 
         it('should throw InvalidStatusError for an invalid status', () => {
             const post = Post.create(makePostProps());
 
-            expect(() => post.applyStatusChange(post, 'INVALID_STATUS' as PostStatus)).toThrow(InvalidStatusError);
+            expect(() => post.applyStatusChange('INVALID_STATUS' as PostStatus)).toThrow(InvalidStatusError);
         });
     });
 
     describe('toOutputDTO', () => {
         it('should return a correct PostOutputDTO', () => {
-            const post = Post.create(makePostProps({ status: 'PUBLISHED' }));
+            const post = Post.create(makePostProps({ status: PostStatus.PUBLISHED }));
 
             const dto = post.toOutputDTO();
 
@@ -279,7 +279,7 @@ describe('Post Entity', () => {
         });
 
         it('should return null publishedAt for draft posts', () => {
-            const post = Post.create(makePostProps({ status: 'DRAFT' }));
+            const post = Post.create(makePostProps({ status: PostStatus.DRAFT }));
 
             const dto = post.toOutputDTO();
 
