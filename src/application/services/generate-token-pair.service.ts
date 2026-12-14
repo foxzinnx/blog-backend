@@ -1,8 +1,9 @@
 import type { RefreshTokenRepository } from "@/domain/repositories/refresh-token.repository.js";
 import type { Encrypter } from "../ports/encrypter.js";
 import type { TokenHasher } from "../ports/token-hasher.js";
-import { RefreshToken, type UserRole } from "@/domain/entities/refresh-token.entity.js";
+import { RefreshToken } from "@/domain/entities/refresh-token.entity.js";
 import { UniqueEntityId } from "@/domain/value-objects/unique-entity-id.vo.js";
+import type { UserRole } from "@/domain/types/user-role.js";
 
 const REFRESH_TOKEN_EXPIRES_IN_DAYS = 30;
 
