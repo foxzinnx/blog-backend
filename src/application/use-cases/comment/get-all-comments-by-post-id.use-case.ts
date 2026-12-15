@@ -4,7 +4,7 @@ import type { CommentRepository } from "@/domain/repositories/comment.repository
 import type { PostRepository } from "@/domain/repositories/post.repository.js";
 import { UniqueEntityId } from "@/domain/value-objects/unique-entity-id.vo.js";
 
-export class GetAllCommentsByPostId{
+export class GetAllCommentsByPostIdUseCase{
     constructor(
         private readonly commentRepository: CommentRepository,
         private readonly postRepository: PostRepository
