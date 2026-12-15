@@ -1,5 +1,6 @@
 import type { UserOutputDTO } from "../../application/dtos/user.dto.js";
 import { Entity } from "../base/base.entity.js";
+import type { UserRole } from "../types/user-role.js";
 import { Bio } from "../value-objects/bio.vo.js";
 import { Email } from "../value-objects/email.vo.js";
 import { Name } from "../value-objects/name.vo.js";
@@ -12,6 +13,7 @@ interface UserProps {
     bio?: Bio | null;
     email: Email;
     passwordHash: string;
+    role: UserRole;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -21,12 +23,13 @@ export class User extends Entity<UserProps>{
         super(props, id);
     }
 
-    static create(props: Omit<UserProps, 'createdAt' | 'updatedAt'>, id?: UniqueEntityId): User {
+    static create(props: Omit<UserProps, 'role' | 'createdAt' | 'updatedAt'>, id?: UniqueEntityId): User {
         const now = new Date();
         
         return new User(
             {
                 ...props,
+                role: 'USER',
                 createdAt: now,
                 updatedAt: now
             },
@@ -43,6 +46,7 @@ export class User extends Entity<UserProps>{
     get bio(): Bio | null { return this._props.bio ?? null }
     get email(): Email { return this._props.email }
     get passwordHash(): string { return this._props.passwordHash }
+    get role(): UserRole { return this._props.role }
     get createdAt(): Date { return this._props.createdAt }
     get updatedAt(): Date { return this._props.updatedAt }
 

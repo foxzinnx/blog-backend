@@ -1,1 +1,5 @@
-export type PostStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+export enum PostStatus {
+    DRAFT = 'DRAFT',
+    PUBLISHED = 'PUBLISHED',
+    ARCHIVED = 'ARCHIVED'
+}

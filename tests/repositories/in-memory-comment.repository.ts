@@ -1,7 +1,7 @@
 import type { Comment } from "@/domain/entities/comment.entity.js";
 import type { CommentRepository } from "@/domain/repositories/comment.repository.js";
 import type { UniqueEntityId } from "@/domain/value-objects/unique-entity-id.vo.js";
-import type { AuthorData } from "@/types/author.type.js";
+import type { AuthorData } from "@/domain/types/author.type.js";
 
 export class InMemoryCommentRepository implements CommentRepository {
     public comments: Comment[] = [];

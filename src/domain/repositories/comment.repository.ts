@@ -1,4 +1,4 @@
-import type { AuthorData } from "@/types/author.type.js";
+import type { AuthorData } from "@/domain/types/author.type.js";
 import type { Comment } from "../entities/comment.entity.js";
 import type { UniqueEntityId } from "../value-objects/unique-entity-id.vo.js";
 

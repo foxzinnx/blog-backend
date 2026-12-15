@@ -26,3 +26,9 @@ export interface UserOutputDTO {
     createdAt: Date;
     updatedAt: Date;
 }
+
+export interface AuthenticateUserOutputDTO {
+    user: UserOutputDTO;
+    accessToken: string;
+    refreshToken: string;
+}

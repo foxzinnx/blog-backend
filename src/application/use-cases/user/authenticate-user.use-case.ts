@@ -1,5 +1,6 @@
-import type { AuthenticateUserInputDTO } from "@/application/dtos/user.dto.js";
+import type { AuthenticateUserInputDTO, AuthenticateUserOutputDTO } from "@/application/dtos/user.dto.js";
 import type { Hasher } from "@/application/ports/hasher.js";
+import type { GenerateTokenPairService } from "@/application/services/generate-token-pair.service.js";
 import { InvalidCredentialsError } from "@/domain/errors/invalid-credentials.error.js";
 import { NotFoundError } from "@/domain/errors/not-found.error.js";
 import type { UserRepository } from "@/domain/repositories/user.repository.js";
@@ -7,21 +8,34 @@ import type { UserRepository } from "@/domain/repositories/user.repository.js";
 export class AuthenticateUserUseCase {
     constructor(
         private readonly userRepository: UserRepository,
-        private readonly hasher: Hasher
-    ){}
+        private readonly hasher: Hasher,
+        private readonly generateTokenPair: GenerateTokenPairService
+    ) {}
 
-    async execute(input: AuthenticateUserInputDTO){
+    async execute(input: AuthenticateUserInputDTO): Promise<AuthenticateUserOutputDTO> {
         const user = await this.userRepository.findByEmail(input.email);
-        if(!user){
-            throw new NotFoundError('Usuário');
+        if (!user) {
+            throw new NotFoundError("Usuário");
         }
 
-        const passwordMatch = await this.hasher.compare(input.password, user.passwordHash);
+        const passwordMatch = await this.hasher.compare(
+            input.password,
+            user.passwordHash,
+        );
 
-        if(!passwordMatch){
+        if (!passwordMatch) {
             throw new InvalidCredentialsError();
         }
 
-        return user.toOutputDTO();
+        const { accessToken, refreshToken  } = await this.generateTokenPair.execute(
+            user.id.value,
+            user.role
+        )
+
+        return {
+            user: user.toOutputDTO(),
+            accessToken,
+            refreshToken
+        }
     }
 }

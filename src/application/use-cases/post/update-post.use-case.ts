@@ -29,7 +29,7 @@ export class UpdatePostUseCase {
         }
 
         if(input.status){
-            post.applyStatusChange(post, input.status);
+            post.applyStatusChange(input.status);
         }
 
         await this.postRepository.save(post);
