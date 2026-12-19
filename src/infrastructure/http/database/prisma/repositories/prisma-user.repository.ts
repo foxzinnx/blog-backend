@@ -14,33 +14,33 @@ export class PrismaUserRepository implements UserRepository {
     }
 
     async findById(id: UniqueEntityId): Promise<User | null> {
-        const raw = await prisma.user.findUnique({
+        const row = await prisma.user.findUnique({
             where: { id: id.value }
         });
 
-        if (!raw) return null;
+        if (!row) return null;
 
-        return UserMapper.toDomain(raw);
+        return UserMapper.toDomain(row);
     }
 
     async findByEmail(email: Email): Promise<User | null> {
-        const raw = await prisma.user.findUnique({
+        const row = await prisma.user.findUnique({
             where: { email: email.value }
         });
 
-        if (!raw) return null;
+        if (!row) return null;
 
-        return UserMapper.toDomain(raw);
+        return UserMapper.toDomain(row);
     }
 
     async findBySlug(slug: Slug): Promise<User | null> {
-        const raw = await prisma.user.findUnique({
+        const row = await prisma.user.findUnique({
             where: { slug: slug.value }
         });
 
-        if (!raw) return null;
+        if (!row) return null;
 
-        return UserMapper.toDomain(raw);
+        return UserMapper.toDomain(row);
     }
 
     async save(user: User): Promise<void> {
