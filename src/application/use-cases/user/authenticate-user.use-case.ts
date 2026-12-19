@@ -4,16 +4,18 @@ import type { GenerateTokenPairService } from "@/application/services/generate-t
 import { InvalidCredentialsError } from "@/domain/errors/invalid-credentials.error.js";
 import { NotFoundError } from "@/domain/errors/not-found.error.js";
 import type { UserRepository } from "@/domain/repositories/user.repository.js";
+import { Email } from "@/domain/value-objects/email.vo.js";
 
 export class AuthenticateUserUseCase {
     constructor(
         private readonly userRepository: UserRepository,
         private readonly hasher: Hasher,
         private readonly generateTokenPair: GenerateTokenPairService
-    ) {}
+    ) { }
 
     async execute(input: AuthenticateUserInputDTO): Promise<AuthenticateUserOutputDTO> {
-        const user = await this.userRepository.findByEmail(input.email);
+        const email = Email.create(input.email);
+        const user = await this.userRepository.findByEmail(email);
         if (!user) {
             throw new NotFoundError("Usuário");
         }
@@ -27,7 +29,7 @@ export class AuthenticateUserUseCase {
             throw new InvalidCredentialsError();
         }
 
-        const { accessToken, refreshToken  } = await this.generateTokenPair.execute(
+        const { accessToken, refreshToken } = await this.generateTokenPair.execute(
             user.id.value,
             user.role
         )

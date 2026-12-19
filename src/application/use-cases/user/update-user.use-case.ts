@@ -12,41 +12,49 @@ import { UniqueEntityId } from "@/domain/value-objects/unique-entity-id.vo.js";
 export class UpdateUserUseCase {
     constructor(
         private readonly userRepository: UserRepository
-    ){}
+    ) { }
 
-    async execute(id: string, input: UpdateUserInputDTO){
+    async execute(id: string, input: UpdateUserInputDTO) {
         const userId = new UniqueEntityId(id);
         const user = await this.userRepository.findById(userId);
-        if(!user){
+        if (!user) {
             throw new NotFoundError('Usuário');
         }
 
-        if(input.email && input.email !== user.email.value){
-            const existingByEmail = await this.userRepository.findByEmail(input.email);
-            if(existingByEmail){
-                throw new EmailAlreadyInUseError();
-            }
-
+        if (input.email) {
             const newEmail = Email.create(input.email);
-            user.updateEmail(newEmail);
+
+            if (!newEmail.equals(user.email)) {
+                const existingByEmail = await this.userRepository.findByEmail(newEmail);
+
+                if (existingByEmail && !existingByEmail.id.equals(user.id)) {
+                    throw new EmailAlreadyInUseError();
+                }
+
+                user.updateEmail(newEmail);
+            }
         }
 
-        if(input.name){
+        if (input.name) {
             const newName = Name.create(input.name);
             user.updateName(newName);
         }
 
-        if(input.slug && input.slug !== user.slug.value){
-            const existingBySlug = await this.userRepository.findBySlug(input.slug);
-            if(existingBySlug){
-                throw new SlugAlreadyInUseError();
-            }
-            
+        if (input.slug) {
             const newSlug = Slug.create(input.slug);
-            user.updateSlug(newSlug);
+
+            if (!newSlug.equals(user.slug)) {
+                const existingBySlug = await this.userRepository.findBySlug(newSlug);
+
+                if (existingBySlug && !existingBySlug.id.equals(user.id)) {
+                    throw new SlugAlreadyInUseError();
+                }
+
+                user.updateSlug(newSlug);
+            }
         }
 
-        if(input.bio){
+        if (input.bio) {
             const newBio = Bio.create(input.bio);
             user.updateBio(newBio);
         }
