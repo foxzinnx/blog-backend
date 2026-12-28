@@ -26,3 +26,7 @@ export const updateUserSchema = createUserSchema
     .refine((data) => Object.values(data).some((v) => v !== undefined), {
         message: 'Informe ao menos um campo para atualizar'
     })
+
+export type CreateUserInput = z.infer<typeof createUserSchema>;
+export type AuthenticateUserInput = z.infer<typeof authenticateUserSchema>;
+export type UpdateUserInput = z.infer<typeof updateUserSchema>;
