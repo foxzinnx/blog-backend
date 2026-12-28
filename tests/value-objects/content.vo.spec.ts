@@ -15,8 +15,8 @@ describe('Content VO', () => {
             expect(content.value).toBe('Este é o conteúdo do meu post');
         });
 
-        it('should accept content with exactly 60 characters', () => {
-            const maxContent = 'A'.repeat(60);
+        it('should accept content with exactly 280 characters', () => {
+            const maxContent = 'A'.repeat(280);
             const content = Content.create(maxContent);
 
             expect(content.value).toBe(maxContent);
@@ -32,8 +32,8 @@ describe('Content VO', () => {
             expect(() => Content.create('')).toThrow();
         });
 
-        it('should throw when content exceeds 60 characters', () => {
-            const maxContent = 'A'.repeat(61);
+        it('should throw when content exceeds 280 characters', () => {
+            const maxContent = 'A'.repeat(281);
 
             expect(() => Content.create(maxContent)).toThrow();
         });
