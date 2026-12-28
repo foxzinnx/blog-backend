@@ -27,6 +27,6 @@ export const updateUserSchema = createUserSchema
         message: 'Informe ao menos um campo para atualizar'
     })
 
-export type CreateUserInput = z.infer<typeof createUserSchema>;
-export type AuthenticateUserInput = z.infer<typeof authenticateUserSchema>;
-export type UpdateUserInput = z.infer<typeof updateUserSchema>;
+export type CreateUserBodyInput = z.infer<typeof createUserSchema>;
+export type AuthenticateUserBodyInput = z.infer<typeof authenticateUserSchema>;
+export type UpdateUserBodyInput = z.infer<typeof updateUserSchema>;
