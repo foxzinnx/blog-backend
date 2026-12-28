@@ -26,5 +26,5 @@ export const updatePostSchema = z
         { message: 'Informe ao menos um campo para atualizar' }
     );
 
-export type CreatePostInput = z.infer<typeof createPostSchema>;
-export type UpdatePostInput = z.infer<typeof updatePostSchema>;
+export type CreatePostBodyInput = z.infer<typeof createPostSchema>;
+export type UpdatePostBodyInput = z.infer<typeof updatePostSchema>;
