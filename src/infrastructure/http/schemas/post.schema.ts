@@ -7,7 +7,7 @@ export const createPostSchema = z.object({
         .string('Conteúdo é obrigatório')
         .trim()
         .min(1, 'Conteúdo é obrigatório')
-        .max(60, 'O conteúdo deve ter no máximo 60 caracteres'),
+        .max(280, 'O conteúdo deve ter no máximo 280 caracteres'),
     status: z.enum(POST_STATUS).default('DRAFT')
 });
 
@@ -17,7 +17,7 @@ export const updatePostSchema = z
             .string()
             .trim()
             .min(1, 'Conteúdo é obrigatório')
-            .max(60, 'O conteúdo deve ter no máximo 60 caracteres')
+            .max(60, 'O conteúdo deve ter no máximo 280 caracteres')
             .optional(),
         status: z.enum(POST_STATUS).optional()
     })
