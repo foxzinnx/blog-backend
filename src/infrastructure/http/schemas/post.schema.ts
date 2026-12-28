@@ -1,0 +1,30 @@
+import z from "zod";
+
+export const POST_STATUS = ["DRAFT", "PUBLISHED", "ARCHIVED"] as const;
+
+export const createPostSchema = z.object({
+    content: z
+        .string('Conteúdo é obrigatório')
+        .trim()
+        .min(1, 'Conteúdo é obrigatório')
+        .max(60, 'O conteúdo deve ter no máximo 60 caracteres'),
+    status: z.enum(POST_STATUS).default('DRAFT')
+});
+
+export const updatePostSchema = z
+    .object({
+        content: z
+            .string()
+            .trim()
+            .min(1, 'Conteúdo é obrigatório')
+            .max(60, 'O conteúdo deve ter no máximo 60 caracteres')
+            .optional(),
+        status: z.enum(POST_STATUS).optional()
+    })
+    .refine(
+        (data) => data.content !== undefined || data.status !== undefined,
+        { message: 'Informe ao menos um campo para atualizar' }
+    );
+
+export type CreatePostInput = z.infer<typeof createPostSchema>;
+export type UpdatePostInput = z.infer<typeof updatePostSchema>;
